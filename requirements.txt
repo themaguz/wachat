@@ -1,10 +1,10 @@
-# Dependensi Wachat
+# Wachat dependencies
 #
-# Binding GTK4 + libadwaita TIDAK lewat pip, tapi dari distro:
+# GTK4 + libadwaita bindings are NOT installed via pip, but from the distro:
 #   sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1
 #
-# Untuk koneksi WhatsApp sungguhan (opsional):
+# For real WhatsApp connectivity (optional):
 # neonize
 #
-# Untuk menampilkan QR di dalam jendela (opsional):
+# For rendering the QR code inside the window (optional):
 # qrcode[pil]

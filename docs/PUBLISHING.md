@@ -1,22 +1,22 @@
-# Panduan publikasi ke GitHub
+# Publishing to GitHub
 
-Dokumen ini berisi teks siap tempel untuk halaman repo dan rilis, serta
-daftar berkas yang perlu diunggah.
+This document contains copy-paste text for the repository page and the
+release, plus the list of files that need to be uploaded.
 
 ---
 
-## 1. Pengaturan repositori
+## 1. Repository settings
 
-**Nama repo**: `wachat`
+**Repository name**: `wachat`
 
-**Description (kolom About, maks. ±350 karakter)**:
+**Description (About field, max ~350 characters)**:
 
-> Klien WhatsApp multi-akun untuk Linux (GTK4 + libadwaita). Semua nomor
-> dalam satu daftar obrolan, penanda warna per akun, status kontak aktif
-> real-time, pesan cepat, balasan otomatis, dan lima tema. Data tersimpan
-> lokal. Klien tidak resmi.
+> Multi-account WhatsApp client for Linux (GTK4 + libadwaita). All numbers
+> in a single chat list, per-account color rings, real-time contact presence,
+> quick replies, auto-replies, and five themes. Data stays local. Unofficial
+> client.
 
-**Website**: (kosongkan, atau isi halaman Releases)
+**Website**: (leave empty, or point to the Releases page)
 
 **Topics**:
 
@@ -27,10 +27,10 @@ multi-account adwaita gnome neonize chat appimage debian-package
 
 ---
 
-## 2. Berkas yang diunggah ke repo
+## 2. Files uploaded to the repository
 
-Unggah **isi folder proyek** `~/Applications/wachat`, bukan folder
-induknya. Yang perlu masuk repo:
+Upload the **contents of the project folder** `~/Applications/wachat`, not
+its parent directory. What belongs in the repo:
 
 ```
 wachat/
@@ -40,34 +40,35 @@ wachat/
 ├── requirements.txt
 ├── run.sh
 ├── setup.sh
-├── wachat/                 # kode aplikasi
-├── packaging/              # .desktop, metainfo AppStream, skrip build
-├── tools/                  # skrip uji logika
-├── docs/                   # dokumen ini
+├── wachat/                 # application code
+├── packaging/              # .desktop, AppStream metainfo, build scripts
+├── tools/                  # logic test scripts
+├── docs/                   # this document
 ├── wachat.svg
 └── wachat_notif.svg
 ```
 
-**Jangan** ikutkan (sudah ada di `.gitignore`):
+**Do not** include (already in `.gitignore`):
 
 ```
-.venv/          # virtualenv lokal, ±130 MB
-build/          # hasil sementara build
-dist/           # hasil paket .deb / AppImage
-__pycache__/    # cache bytecode
-*.db*           # database lokal
+.venv/          # local virtualenv, ~130 MB
+build/          # temporary build output
+dist/           # .deb / AppImage packages
+__pycache__/    # bytecode cache
+*.db*           # local databases
 ```
 
-> Paket `.deb` dan `.AppImage` **tidak** di-commit ke repo. Unggah sebagai
-> **aset Release** (lampiran biner), bukan berkas di dalam riwayat Git.
+> The `.deb` and `.AppImage` packages are **not** committed to the repo.
+> Upload them as **Release assets** (binary attachments), not as files in
+> the Git history.
 
-Perintah singkat:
+Short commands:
 
 ```bash
 cd ~/Applications/wachat
 git init
 git add .
-git commit -m "Wachat 0.6.0: rilis publik pertama"
+git commit -m "Wachat 0.6.0: first public release"
 git branch -M main
 git remote add origin https://github.com/themaguz/wachat.git
 git push -u origin main
@@ -75,56 +76,57 @@ git push -u origin main
 
 ---
 
-## 3. Identitas repo
+## 3. Repository identity
 
-Repo tujuan: `https://github.com/themaguz/wachat` (publik). Semua tautan di
-`README.md`, `packaging/id.wachat.Wachat.metainfo.xml`, dan `Homepage` di
-`packaging/build.sh` sudah diarahkan ke sana.
+Target repository: `https://github.com/themaguz/wachat` (public). Every link
+in `README.md`, `packaging/id.wachat.Wachat.metainfo.xml`, and `Homepage` in
+`packaging/build.sh` already points there.
 
-Bila suatu saat pindah akun atau organisasi, ganti tiga tempat itu lalu build
-ulang dengan:
+If the project ever moves to another account or organization, change those
+three places and rebuild with:
 
 ```bash
-WACHAT_HOMEPAGE=https://github.com/NAMA-BARU/wachat ./packaging/build.sh
+WACHAT_HOMEPAGE=https://github.com/NEW-NAME/wachat ./packaging/build.sh
 ```
 
-Ganti juga surel `Maintainer` di `packaging/build.sh` bila perlu.
+Also update the `Maintainer` email in `packaging/build.sh` if needed.
 
 ---
 
-## 4. Catatan rilis (Release)
+## 4. Release notes
 
 **Tag**: `v0.6.0`
-**Judul**: `Wachat v0.6.0 — Rilis publik pertama`
+**Title**: `Wachat v0.6.0 — First public release`
 
-**Deskripsi (siap tempel)**:
+**Description (ready to paste)**:
 
 ```markdown
-Rilis publik pertama Wachat: klien WhatsApp multi-akun untuk Linux.
+The first public release of Wachat: a multi-account WhatsApp client for Linux.
 
-### Yang baru
+### What's new
 
-- **Satu daftar obrolan untuk semua akun.** Tidak perlu berpindah nomor;
-  balasan otomatis dikirim lewat akun pemilik percakapan.
-- **Penanda akun berupa cincin warna** pada avatar, sesuai warna profil akun.
-- **Status real-time** di header: jumlah akun terhubung, jumlah kontak yang
-  benar-benar sedang aktif, dan pesan belum dibaca.
-- **Kelola akun dari dropdown akun**: tambah, edit nama/warna, putuskan
-  tautan, atau hapus akun.
-- **Pesan cepat dan balasan otomatis** per obrolan.
-- **Lima tema**: Default, Gelap, Neobrutalism, Neobrutalism Dark, Whatsapp.
-- **Dialog Tentang & Legal** yang menjelaskan status klien tidak resmi.
-- Semua data disimpan lokal (`~/.config/wachat`, `~/.local/share/wachat`).
+- **One chat list for all accounts.** No need to switch numbers; auto-replies
+  are sent through the account that owns the conversation.
+- **Color ring account markers** on avatars, matching each account's profile
+  color.
+- **Real-time status** in the header: number of connected accounts, number of
+  contacts actually online right now, and unread messages.
+- **Manage accounts from the account dropdown**: add, edit name/color,
+  disconnect, or delete an account.
+- **Quick replies and auto-replies** per conversation.
+- **Five themes**: Default, Dark, Neobrutalism, Neobrutalism Dark, Whatsapp.
+- **About & Legal dialogs** that explain the unofficial-client status.
+- All data is stored locally (`~/.config/wachat`, `~/.local/share/wachat`).
 
-### Unduhan
+### Downloads
 
-| Berkas | Keterangan |
+| File | Notes |
 | --- | --- |
-| `wachat_0.6.0_amd64.deb` | Debian / Ubuntu / Linux Mint. Dependensi Python sudah dibundel. |
-| `Wachat-0.6.0-x86_64.AppImage` | Portabel. Butuh Python 3.12 + GTK 4 + libadwaita di sistem. |
-| `SHA256SUMS` | Checksum untuk verifikasi unduhan. |
+| `wachat_0.6.0_amd64.deb` | Debian / Ubuntu / Linux Mint. Python dependencies are bundled. |
+| `Wachat-0.6.0-x86_64.AppImage` | Portable. Requires Python 3.12 + GTK 4 + libadwaita on the host. |
+| `SHA256SUMS` | Checksums to verify your download. |
 
-### Pemasangan
+### Installation
 
 ```bash
 # Debian/Ubuntu/Mint
@@ -135,24 +137,50 @@ chmod +x Wachat-0.6.0-x86_64.AppImage
 ./Wachat-0.6.0-x86_64.AppImage
 ```
 
-### Peringatan
+### Disclaimer
 
-Wachat adalah klien tidak resmi dan tidak berafiliasi dengan WhatsApp LLC
-maupun Meta Platforms, Inc. Penggunaan klien pihak ketiga dapat melanggar
-Ketentuan Layanan WhatsApp dan berisiko membuat nomor Anda dibatasi atau
-diblokir. Gunakan dengan risiko sendiri.
+Wachat is an unofficial client and is not affiliated with WhatsApp LLC or
+Meta Platforms, Inc. Using third-party clients may violate the WhatsApp Terms
+of Service and risks your number being rate-limited or banned. Use at your
+own risk.
 ```
 
-**Aset yang dilampirkan**: tiga berkas dari `dist/` (`*.deb`, `*.AppImage`,
+**Attached assets**: three files from `dist/` (`*.deb`, `*.AppImage`,
 `SHA256SUMS`).
 
 ---
 
-## 5. Checklist singkat
+## 5. Publishing the release
 
-- [x] Tautan repo diarahkan ke `themaguz/wachat`
-- [x] `LICENSE` ada (MIT)
-- [x] Kode sudah di-push ke `main`
-- [ ] Tag `v0.6.0` dibuat dan Release diterbitkan
-- [ ] Paket `.deb` + `.AppImage` + `SHA256SUMS` dilampirkan ke Release
-- [ ] Tangkapan layar aplikasi asli ditambahkan (belum ada di repo)
+The agent cannot authenticate to GitHub, so pushing and releasing is done
+from your own machine. Either use the GitHub CLI:
+
+```bash
+cd ~/Applications/wachat
+git push origin main
+
+gh release create v0.6.0 \
+  dist/wachat_0.6.0_amd64.deb \
+  dist/Wachat-0.6.0-x86_64.AppImage \
+  dist/SHA256SUMS \
+  --title "Wachat v0.6.0 — First public release" \
+  --notes-file docs/RELEASE_NOTES.md
+```
+
+Or use the helper script, which only needs a Personal Access Token:
+
+```bash
+cd ~/Applications/wachat
+GH_TOKEN=<your-pat> ./packaging/publish-release.sh
+```
+
+---
+
+## 6. Checklist
+
+- [x] Repository links point to `themaguz/wachat`
+- [x] `LICENSE` present (MIT)
+- [x] Source code pushed to `main`
+- [ ] Tag `v0.6.0` created and Release published
+- [ ] `.deb` + `.AppImage` + `SHA256SUMS` attached to the Release
+- [ ] Real application screenshots added (not yet in the repo)

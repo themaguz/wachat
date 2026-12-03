@@ -1,256 +1,261 @@
 # Wachat
 
-Klien WhatsApp multi-akun bergaya Pidgin: **satu daftar percakapan** untuk
-semua nomor, dengan penanda warna per akun. Balasan otomatis dikirim lewat
-akun pemilik percakapan, jadi tidak ada risiko salah nomor.
+A multi-account WhatsApp client for Linux desktop, in the spirit of Pidgin:
+**one conversation list** for every linked number, with a color ring per
+account. Replies are always sent through the account that owns the
+conversation, so there is no risk of answering from the wrong number.
 
-Tidak ada chat contoh. Daftar percakapan hanya berisi pesan sungguhan dari
-akun WhatsApp yang Anda tautkan.
+No demo chats. The list only contains real messages from the WhatsApp accounts
+you link.
 
-## Instalasi
+## Installation
 
-**Debian / Ubuntu / Linux Mint** — paket `.deb` sudah membawa seluruh
-dependensi Python (neonize, dll.):
+**Debian / Ubuntu / Linux Mint** — the `.deb` bundles every Python dependency
+(neonize and friends):
 
 ```bash
 sudo apt install ./wachat_0.6.0_amd64.deb
 ```
 
-**AppImage** — portabel, tidak perlu dipasang. Butuh Python 3.12 dan GTK 4 +
-libadwaita pada sistem:
+**AppImage** — portable, nothing to install. Requires Python 3.12 plus GTK 4
+and libadwaita on the host:
 
 ```bash
 chmod +x Wachat-0.6.0-x86_64.AppImage
 ./Wachat-0.6.0-x86_64.AppImage
 ```
 
-Kedua paket tersedia di [halaman Releases](https://github.com/themaguz/wachat/releases).
-Untuk membangunnya sendiri:
+Both packages are published on the
+[Releases page](https://github.com/themaguz/wachat/releases). To build them
+yourself:
 
 ```bash
-./packaging/build.sh          # hasil di dist/
+./packaging/build.sh          # output in dist/
 ```
 
-## Arsitektur
+## Architecture
 
 ```
 UI (GTK4 + libadwaita)
-   │  hanya kenal Conversation dan Message generik
+   │  only knows generic Conversation and Message
    ▼
-AccountManager  ──► Gio.ListStore (daftar gabungan, urut waktu terakhir)
-   ├── Account(nomor 1) ──► neonize ──► WhatsApp
-   ├── Account(nomor 2) ──► neonize ──► WhatsApp
-   └── (nanti: protokol lain)
+AccountManager  ──► Gio.ListStore (merged list, newest first)
+   ├── Account(number 1) ──► neonize ──► WhatsApp
+   ├── Account(number 2) ──► neonize ──► WhatsApp
+   └── (later: other protocols)
    │
    ▼
-SQLite (satu DB, kolom account_id di setiap tabel)
+SQLite (single DB, account_id column on every table)
 ```
 
-## Menjalankan dari kode sumber
+## Running from source
 
-Pasang binding GTK4 sekali saja:
+Install the GTK4 bindings once:
 
 ```bash
 sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1
 ```
 
-Siapkan dependensi WhatsApp (membuat `.venv` dan memasang neonize):
+Prepare the WhatsApp dependencies (creates `.venv` and installs neonize):
 
 ```bash
 cd ~/Applications/wachat
 ./setup.sh
 ```
 
-Jalankan:
+Run:
 
 ```bash
 ./run.sh
 ```
 
-Saat pertama dibuka belum ada akun. Klik **Tambah akun WhatsApp** di tengah
-jendela (atau menu kanan atas → *Tambah akun WhatsApp*), beri nama, lalu
-scan kode QR yang muncul:
+On first launch there are no accounts. Click **Tambah akun WhatsApp** in the
+middle of the window (or the top-right menu → *Tambah akun WhatsApp*), give it
+a name, then scan the QR code:
 
-**WhatsApp di ponsel → Perangkat tertaut → Tautkan perangkat.**
+**WhatsApp on your phone → Linked devices → Link a device.**
 
-Setelah tertaut, pesan dan percakapan asli akan muncul di daftar. WhatsApp
-mengirim riwayat chat beberapa saat setelah penautan (biasanya < 30 detik);
-aplikasi menampilkan "Menyinkronkan riwayat chat…" selama menunggu.
-Tambahkan nomor kedua dengan cara yang sama; keduanya tampil dalam satu
-daftar dengan titik warna berbeda.
+Once linked, real messages and conversations appear in the list. WhatsApp
+sends chat history shortly after linking (usually < 30 seconds); the app shows
+"Menyinkronkan riwayat chat..." while it waits. Add a second number the same
+way; both show up in one list with different color rings.
 
-## Fitur antarmuka
+## Features
 
-- **Obrolan Baru** (`Ctrl+N`) membuka dialog kontak seketika: daftar kontak
-  di-cache dan disegarkan diam-diam di latar belakang, jadi tidak menunggu
-  pembacaan buku telepon walau berisi ribuan entri. Daftarnya juga *malas*
-  (`Gtk.ListView` + model virtual): hanya baris yang terlihat yang
-  benar-benar dibuat, sisanya muncul saat digulir. Dialognya punya tombol
-  tutup (✕) di kanan atas untuk membatalkan.
-- **Kelola akun dari menu akun**: tombol akun di kanan atas menampilkan
-  pemilih filter (*Semua akun* atau satu akun) sekaligus aksi per akun.
-  Tekan ikon ✕ di samping sebuah akun untuk **Edit akun** (nama & warna),
-  **Putuskan tautan**, atau **Hapus akun**. **Tambah akun WhatsApp…** juga
-  ada di menu yang sama.
-- **Status real-time**: judul jendela menampilkan `Wachat v<versi>` dan
-  subjudul seperti *Terhubung 2 Akun · 10 Kontak sedang Aktif*, dihitung dari
-  kehadiran (presence) kontak yang benar-benar online — bukan status akun
-  Anda sendiri. Angka *belum dibaca* ditambahkan bila ada.
-- **Penanda akun pada avatar**: avatar setiap baris chat dan header obrolan
-  memakai cincin (border) berwarna sesuai warna profil akun, sehingga obrolan
-  dari nomor berbeda mudah dibedakan sekilas.
-- **Tutup ke tray**: menekan tombol tutup jendela tidak menghentikan aplikasi.
-  Wachat tetap berjalan di ikon tray; klik ikon untuk membuka lagi, atau
-  pilih **Keluar** dari menu untuk benar-benar berhenti.
-- **Tema**: menu kanan atas → **Tema** menyediakan *Default*, *Gelap*,
-  *Neobrutalism*, *Neobrutalism Dark*, dan *Whatsapp*. Pilihan disimpan di
+- **New Chat** (`Ctrl+N`) opens the contact picker instantly: the contact list
+  is cached and refreshed quietly in the background, so you never wait for the
+  address book even with thousands of entries. The list is also *lazy*
+  (`Gtk.ListView` + a virtual model): only visible rows are created, the rest
+  appear as you scroll. The dialog has a close button (✕) in the top right to
+  cancel.
+- **Account management from the account menu**: the account button in the top
+  right opens a filter picker (*All accounts* or a single account) together
+  with per-account actions. Press the ✕ icon next to an account to **Edit
+  account** (name & color), **Unlink**, or **Delete account**. **Add WhatsApp
+  account...** lives in the same menu.
+- **Real-time status**: the window title shows `Wachat v<version>` and a
+  subtitle such as *Terhubung 2 Akun · 10 Kontak sedang Aktif*, computed from
+  the presence of contacts that are actually online — not from your own
+  account state. An *unread* counter is appended when there are unread
+  messages.
+- **Account ring on avatars**: avatars in the chat list and chat header use a
+  colored ring (border) matching the account color, so conversations from
+  different numbers are easy to tell apart at a glance.
+- **Close to tray**: pressing the window close button does not quit the app.
+  Wachat keeps running in the tray; click the icon to reopen it, or choose
+  **Keluar** from the menu to really quit.
+- **Themes**: top-right menu → **Tema** offers *Default*, *Gelap*,
+  *Neobrutalism*, *Neobrutalism Dark*, and *Whatsapp*. The choice is stored in
   `~/.config/wachat/settings.json`.
-- **Quick Chat** (khusus aplikasi ini, bukan fitur WhatsApp):
-  - **Pesan cepat**: tombol bintang di kotak tulis (dekat lampiran) membuka
-    daftar template; memilih satu langsung mengisi dan mengirimnya.
-  - **Balasan otomatis**: balasan yang dikirim otomatis saat pesan baru masuk.
-    Ada balasan bawaan untuk pengirim yang bukan kontak, dan aturan khusus per
-    obrolan (menu tiga titik tiap percakapan → **Balasan otomatis...**).
-  - Kelola pesan cepat dan balasan otomatis dari menu kanan atas → **Quick
-    Chat...** (`Ctrl+Shift+Q`). Semuanya tersimpan di `settings.json`.
+- **Quick Chat** (specific to this app, not a WhatsApp feature):
+  - **Quick messages**: the star button in the composer (next to the
+    attachment button) opens a template list; picking one fills and sends it
+    immediately.
+  - **Auto replies**: messages sent automatically when a new message arrives.
+    There is a built-in reply for senders who are not contacts, plus
+    per-conversation rules (three-dot menu on each chat → **Balasan
+    otomatis...**).
+  - Manage quick messages and auto replies from the top-right menu → **Quick
+    Chat...** (`Ctrl+Shift+Q`). Everything is stored in `settings.json`.
 
-**Sudah pernah menautkan sebelum pembaruan ini?** Riwayat hanya dikirim
-saat perangkat *baru* ditautkan, jadi daftar chat bisa kosong. Bila itu
-terjadi, aplikasi menampilkan tombol **Tautkan ulang** (atau menu akun →
-✕ pada akun → *Putuskan tautan…*). Setelah diputuskan, scan QR sekali lagi
-dan riwayat akan diimpor. Percakapan yang sudah tersimpan tidak dihapus.
+**Linked before this update?** History is only delivered when a device is
+*newly* linked, so the chat list can be empty. If that happens, the app shows a
+**Tautkan ulang** button (or the account menu → ✕ on the account → *Putuskan
+tautan...*). Unlink, scan the QR code once more, and history is imported.
+Conversations you already have are not deleted.
 
-Uji logika tanpa membuka jendela (tidak memakai data aplikasi):
+Test the logic without opening a window (does not touch your app data):
 
 ```bash
-python3 tools/smoke_test.py      # storage, routing kirim, unread, riwayat
-python3 tools/order_test.py      # urutan daftar tetap terbaru-dulu
-python3 tools/contacts_test.py   # kontak tak membaca ulang buku telepon sesi
-python3 tools/contacts_cache_test.py  # cache kontak menjawab seketika
-python3 tools/quickchat_test.py  # pesan cepat + balasan otomatis
+python3 tools/smoke_test.py      # storage, send routing, unread, history
+python3 tools/order_test.py      # list stays newest-first
+python3 tools/contacts_test.py   # contacts are not re-read per session
+python3 tools/contacts_cache_test.py  # contact cache answers instantly
+python3 tools/quickchat_test.py  # quick messages + auto replies
 ```
 
-## Konfigurasi
+## Configuration
 
-Akun tersimpan di `~/.config/wachat/config.toml`. Menambah lewat menu sudah
-cukup; bentuk manualnya:
+Accounts live in `~/.config/wachat/config.toml`. Adding them through the menu
+is enough; the manual form is:
 
 ```toml
 [[account]]
-id = "wa-utama"
-label = "Nomor 1"
+id = "wa-main"
+label = "Number 1"
 backend = "neonize"
-session = "wa-utama"   # nama berkas sesi neonize
+session = "wa-main"   # neonize session file name
 color = "#3584e4"
 ```
 
-- `session` menentukan berkas sesi di
-  `~/.local/share/wachat/sessions/`. Satu nomor = satu berkas sesi.
-  Jangan memakai `session` yang sama untuk dua akun.
-- `enabled = false` membuat akun tetap terdaftar tetapi tidak dihubungkan.
-- Database ada di `~/.local/share/wachat/wachat.db`.
+- `session` names the session file under
+  `~/.local/share/wachat/sessions/`. One number = one session file. Never
+  reuse the same `session` for two accounts.
+- `enabled = false` keeps an account registered but does not connect it.
+- The database is at `~/.local/share/wachat/wachat.db`.
 
-Sesi WhatsApp yang sudah tertaut akan tersambung ulang otomatis saat
-aplikasi dibuka; QR hanya muncul bila sesi belum ada atau sudah tidak valid.
+A linked WhatsApp session reconnects automatically when the app starts; the QR
+code only appears when there is no session yet or it is no longer valid.
 
-## Struktur
+## Project layout
 
 ```
 wachat/
-├── run.sh                  # cek dependensi lalu jalankan
-├── setup.sh                # buat .venv + pasang neonize & qrcode
-├── requirements.txt        # catatan dependensi (GTK dari apt)
-├── packaging/              # .desktop, metainfo AppStream, skrip build .deb/AppImage
+├── run.sh                  # check dependencies, then launch
+├── setup.sh                # create .venv + install neonize & qrcode
+├── requirements.txt        # dependency notes (GTK comes from apt)
+├── packaging/              # .desktop, AppStream metainfo, .deb/AppImage build
 ├── tools/
-│   ├── smoke_test.py     # uji logika tanpa GUI (akun uji internal)
-│   ├── order_test.py     # urutan daftar chat
-│   ├── contacts_test.py  # kontak tanpa membaca ulang sesi
-│   ├── contacts_cache_test.py  # cache kontak stale-while-revalidate
-│   ├── quickchat_test.py # pesan cepat + balasan otomatis
-│   └── tray_test.py      # ikon tray (butuh sesi D-Bus)
+│   ├── smoke_test.py     # headless logic test (internal test accounts)
+│   ├── order_test.py     # chat list ordering
+│   ├── contacts_test.py  # contacts without re-reading the session
+│   ├── contacts_cache_test.py  # stale-while-revalidate contact cache
+│   ├── quickchat_test.py # quick messages + auto replies
+│   └── tray_test.py      # tray icon (needs a D-Bus session)
 └── wachat/
-    ├── assets/           # ikon aplikasi
-    ├── app.py              # Adw.Application, CSS tema, aksi menu
-    ├── window.py           # header, filter akun, split view, dialog QR
-    ├── account_manager.py  # penggabungan, routing kirim, sinyal ke UI
+    ├── assets/           # application icons
+    ├── app.py              # Adw.Application, theme CSS, menu actions
+    ├── window.py           # header, account filter, split view, QR dialog
+    ├── account_manager.py  # merging, send routing, signals to the UI
     ├── models.py           # Conversation, Contact & Message (GObject)
     ├── storage.py          # SQLite: accounts, conversations, messages
-    ├── config.py           # config.toml, settings.json, path XDG
-    ├── quickchat.py        # logika pesan cepat + balasan otomatis
+    ├── config.py           # config.toml, settings.json, XDG paths
+    ├── quickchat.py        # quick message + auto reply logic
     ├── accounts/
-    │   ├── base.py         # antarmuka Account + IncomingMessage
+    │   ├── base.py         # Account + IncomingMessage interface
     │   └── neonize_backend.py
     └── ui/
-        ├── add_account.py  # dialog tambah akun
-        ├── relink.py       # dialog putuskan & tautkan ulang
-        ├── chat_list.py    # daftar gabungan + filter + badge unread
-        ├── chat_view.py    # header, gelembung, kotak tulis
-        ├── contacts.py     # pemilih kontak malas (dipakai dialog Obrolan Baru)
-        ├── new_chat.py     # dialog obrolan baru
-        ├── quick_chat.py   # dialog Quick Chat (pesan cepat + balasan otomatis)
-        ├── theme.py        # CSS tema (Default/Gelap/Neobrutalism/Whatsapp)
-        ├── tray.py         # ikon tray StatusNotifierItem
-        ├── avatar.py       # avatar inisial + titik warna akun
+        ├── add_account.py  # add account dialog
+        ├── relink.py       # unlink & relink dialog
+        ├── chat_list.py    # merged list + filter + unread badge
+        ├── chat_view.py    # header, bubbles, composer
+        ├── contacts.py     # lazy contact picker (used by New Chat)
+        ├── new_chat.py     # new chat dialog
+        ├── quick_chat.py   # Quick Chat dialog (quick messages + auto replies)
+        ├── theme.py        # theme CSS (Default/Dark/Neobrutalism/Whatsapp)
+        ├── tray.py         # StatusNotifierItem tray icon
+        ├── avatar.py       # initial avatar + account color ring
         └── format.py
 ```
 
-### Keputusan desain
+### Design decisions
 
-- **Kunci percakapan** adalah `(account_id, chat_jid)`. Kontak yang sama
-  di dua nomor tampil sebagai dua thread terpisah.
-- **Satu ListStore** untuk semua akun. Urutan dijaga manual berdasarkan
-  `timestamp`, sehingga UI tidak perlu tahu asal akun.
-- **Satu SQLite** dengan `account_id` di setiap tabel.
-- **Threading**: callback backend boleh datang dari thread mana pun.
-  `AccountManager` memasukkannya ke antrean yang dibangunkan oleh pipe, lalu
-  semua akses GTK/SQLite terjadi di main loop. Daftar kontak untuk dialog
-  juga dimuat di thread latar belakang agar UI tidak membeku.
-- **Daftar chat ringan**: perubahan `ListStore` (impor riwayat, pesan masuk)
-  digabung lewat idle sehingga satu putaran main loop hanya menyusun ulang
-  daftar sekali, bukan sekali per percakapan. Dialog Obrolan Baru/Kontak
-  memakai cache kontak *stale-while-revalidate*: cache dibangun di latar
-  belakang saat aplikasi mulai, lalu dialog selalu memakai data yang ada
-  seketika sambil menyegarkan diam-diam. Berkas sesi hanya dibaca ulang saat
-  snapshot kontak masih kosong (pra-sync). Baris kontak disisipkan per batch
-  (`splice`) dan memakai atribut Python biasa, bukan `GObject.Property`
-  (menetapkan property GObject ~6x lebih lambat untuk ribuan kontak: ~244ms
-  vs ~39ms per 5.000 item). Bila penyegaran tidak mengubah apa pun, daftar
-  tidak dibangun ulang sehingga tidak berkedip. Dialog Kontak memakai model
-  `Gio.ListModel` kustom yang hanya membuat objek baris saat benar-benar
-  dirender, jadi membuka dialog tidak lagi bergantung pada jumlah kontak.
-- **Pesan optimistis**: pesan keluar langsung tampil sebagai `pending`,
-  lalu `sent`/`failed`. Gema pesan sendiri dari server dicocokkan dengan
-  pesan pending supaya tidak dobel.
+- **Conversation key** is `(account_id, chat_jid)`. The same contact on two
+  numbers shows up as two separate threads.
+- **A single ListStore** for all accounts. Order is maintained manually by
+  `timestamp`, so the UI never needs to know which account a row came from.
+- **A single SQLite database** with `account_id` on every table.
+- **Threading**: backend callbacks may arrive from any thread.
+  `AccountManager` pushes them into a queue woken by a pipe, so every GTK and
+  SQLite access happens on the main loop. The contact list for dialogs is also
+  loaded on a background thread so the UI never freezes.
+- **Lightweight chat list**: `ListStore` changes (history import, incoming
+  messages) are coalesced through an idle callback, so one main-loop turn
+  re-sorts the list once instead of once per conversation. The New Chat /
+  Contact dialogs use a *stale-while-revalidate* contact cache: the cache is
+  built in the background at startup, then dialogs always render the existing
+  data instantly while refreshing quietly. The session file is only re-read
+  when the contact snapshot is still empty (pre-sync). Contact rows are
+  inserted in batches (`splice`) and use plain Python attributes instead of
+  `GObject.Property` (setting a GObject property is ~6x slower for thousands
+  of contacts: ~244 ms vs ~39 ms per 5,000 items). If a refresh changes
+  nothing, the list is not rebuilt, so there is no flicker. The Contact dialog
+  uses a custom `Gio.ListModel` that only creates row objects when actually
+  rendered, so opening it no longer depends on the number of contacts.
+- **Optimistic messages**: outgoing messages appear immediately as `pending`,
+  then `sent`/`failed`. The server echo of your own message is matched against
+  the pending message so it never appears twice.
 
-## Catatan penting soal neonize
+## neonize notes
 
-Diuji dengan **neonize 0.12.4**. Yang perlu diketahui:
+Tested with **neonize 0.12.4**. Keep in mind:
 
-- Ini protokol tidak resmi. Nomor berisiko dibatasi atau diblokir.
-- Panggilan suara/video tidak didukung.
-- Media (gambar, dokumen, stiker, voice note) belum ditangani; hanya teks.
-  neonize akan memberi peringatan soal `ffmpeg` — tidak berpengaruh selama
-  hanya mengirim teks.
-- Kode QR berganti berkala; dialog QR otomatis diperbarui, dan ditutup
-  begitu akun berhasil terhubung.
-- Riwayat chat awal diimpor dari event `HistorySyncEv` saat penautan baru.
-  Pesan yang bukan teks dilewati; daftar chat tetap muncul.
-- Nama grup diambil lewat `get_group_info` saat pesan grup pertama datang.
-- Foto profil chat diambil dari WhatsApp (`get_profile_picture`) di latar
-  belakang, diperkecil ke 128 px, lalu disimpan di tabel `avatars` supaya
-  langsung tampil saat aplikasi dibuka lagi. Chat tanpa foto memakai
-  inisial berwarna.
+- This is an unofficial protocol. Your number may be rate-limited or banned.
+- Voice/video calls are not supported.
+- Media (images, documents, stickers, voice notes) is not handled yet; text
+  only. neonize will warn about `ffmpeg` — harmless while sending text.
+- The QR code rotates periodically; the QR dialog updates automatically and
+  closes once the account connects.
+- Initial chat history is imported from `HistorySyncEv` when a device is newly
+  linked. Non-text messages are skipped; the chat list still appears.
+- Group names are fetched via `get_group_info` when the first group message
+  arrives.
+- Chat profile pictures are fetched from WhatsApp (`get_profile_picture`) in
+  the background, downscaled to 128 px, and stored in the `avatars` table so
+  they show instantly on the next launch. Chats without a picture use colored
+  initials.
 
-## Belum termasuk
+## Not included (yet)
 
-- Notifikasi desktop dan badge di dock.
-- Pencarian pesan/kontak, arsip, pin.
-- Media, balasan (quote), reaksi, status centang.
-- Enkripsi lokal database.
+- Desktop notifications and dock badges.
+- Message/contact search, archive, pin.
+- Media, quoting, reactions, delivery/read ticks.
+- Local database encryption.
+- Localization: interface strings are currently Indonesian only.
 
-## Lisensi
+## License
 
-Wachat dirilis dengan lisensi MIT. Lihat [LICENSE](LICENSE).
+Wachat is released under the MIT license. See [LICENSE](LICENSE).
 
-Wachat adalah klien tidak resmi dan tidak berafiliasi dengan WhatsApp LLC
-maupun Meta Platforms, Inc.
+Wachat is an unofficial client and is not affiliated with WhatsApp LLC or
+Meta Platforms, Inc.

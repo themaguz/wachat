@@ -3,29 +3,29 @@
   <id>id.wachat.Wachat</id>
 
   <name>Wachat</name>
-  <summary>Klien WhatsApp multi-akun dengan satu daftar percakapan</summary>
+  <summary>Multi-account WhatsApp client with a single conversation list</summary>
 
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
 
   <description>
     <p>
-      Wachat menggabungkan beberapa nomor WhatsApp ke dalam satu daftar
-      percakapan, sehingga Anda tidak perlu berpindah aplikasi atau akun.
+      Wachat combines several WhatsApp numbers into a single conversation
+      list, so you never have to switch apps or accounts.
     </p>
-    <p>Fitur utama:</p>
+    <p>Key features:</p>
     <ul>
-      <li>Satu daftar obrolan untuk semua akun, dengan penanda warna per akun.</li>
-      <li>Balasan selalu terkirim lewat akun pemilik percakapan.</li>
-      <li>Status real-time: jumlah akun terhubung dan kontak yang sedang aktif.</li>
-      <li>Pesan cepat dan balasan otomatis per obrolan.</li>
-      <li>Riwayat chat, kontak, dan foto profil disimpan lokal di perangkat.</li>
-      <li>Lima tema antarmuka, termasuk tampilan menyerupai WhatsApp.</li>
+      <li>One chat list for all accounts, with a color ring marking each account.</li>
+      <li>Replies are always sent through the account that owns the conversation.</li>
+      <li>Real-time status: number of connected accounts and contacts online now.</li>
+      <li>Quick replies and auto-replies per conversation.</li>
+      <li>Chat history, contacts, and profile photos are stored locally on the device.</li>
+      <li>Five interface themes, including a WhatsApp-like look.</li>
     </ul>
     <p>
-      Wachat adalah klien tidak resmi. Penggunaan klien pihak ketiga dapat
-      melanggar Ketentuan Layanan WhatsApp dan berisiko membatasi nomor Anda.
-      Gunakan dengan kesadaran dan risiko sendiri.
+      Wachat is an unofficial client. Using third-party clients may violate the
+      WhatsApp Terms of Service and risks your number being restricted. Use it
+      knowingly and at your own risk.
     </p>
   </description>
 
@@ -56,9 +56,9 @@
   <releases>
     <release version="0.6.0" date="2025-12-03">
       <description>
-        <p>Rilis publik pertama: satu daftar obrolan untuk banyak akun,
-        status kontak aktif real-time, pesan cepat, balasan otomatis, dan
-        lima tema antarmuka.</p>
+        <p>First public release: a single conversation list for multiple
+        accounts, real-time contact presence, quick replies, auto-replies,
+        and five interface themes.</p>
       </description>
     </release>
   </releases>

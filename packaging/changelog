@@ -1,14 +1,15 @@
 wachat (0.6.0) stable; urgency=medium
 
-  * Rilis publik pertama.
-  * Satu daftar obrolan gabungan untuk banyak akun WhatsApp, dengan
-    penanda warna per akun dan routing balasan ke akun pemilik obrolan.
-  * Status real-time di header: jumlah akun terhubung, kontak yang sedang
-    aktif (presence), dan jumlah pesan belum dibaca.
-  * Kelola akun dari dropdown akun: tambah, edit, putuskan tautan, hapus.
-  * Pesan cepat dan balasan otomatis per obrolan.
-  * Lima tema: Default, Gelap, Neobrutalism, Neobrutalism Dark, Whatsapp.
-  * Dialog Tentang dan Legal & Privasi untuk transparansi klien tidak resmi.
-  * Semua data disimpan lokal (XDG), tanpa server pihak ketiga.
+  * First public release.
+  * One combined conversation list for multiple WhatsApp accounts, with a
+    color ring marking each account and replies routed to the account that
+    owns the conversation.
+  * Real-time status in the header: number of connected accounts, contacts
+    currently online (presence), and unread message count.
+  * Manage accounts from the account dropdown: add, edit, disconnect, delete.
+  * Quick replies and auto-replies per conversation.
+  * Five themes: Default, Dark, Neobrutalism, Neobrutalism Dark, Whatsapp.
+  * About and Legal & Privacy dialogs for unofficial-client transparency.
+  * All data stored locally (XDG), no third-party servers.
 
  -- Wachat contributors <wachat@users.noreply.github.com>  Wed, 03 Dec 2025 12:00:00 +0700

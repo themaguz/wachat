@@ -2,7 +2,7 @@
 Type=Application
 Name=Wachat
 GenericName=WhatsApp Client
-Comment=Klien WhatsApp multi-akun dengan satu daftar percakapan
+Comment=Multi-account WhatsApp client with a single conversation list
 Exec=wachat
 Icon=id.wachat.Wachat
 Terminal=false

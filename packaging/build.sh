@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Bangun paket distribusi Wachat: .deb dan AppImage.
+# Build the Wachat distribution packages: .deb and AppImage.
 #
-#   ./packaging/build.sh            # keduanya
-#   ./packaging/build.sh deb        # hanya .deb
-#   ./packaging/build.sh appimage   # hanya AppImage
+#   ./packaging/build.sh            # both
+#   ./packaging/build.sh deb        # .deb only
+#   ./packaging/build.sh appimage   # AppImage only
 #
-# Hasil ada di dist/. Dependensi Python (neonize & kawan-kawan) diunduh ke
-# build/vendor, jadi langkah ini butuh koneksi internet.
+# Output goes to dist/. Python dependencies (neonize and friends) are
+# downloaded into build/vendor, so this step needs internet access.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -16,7 +16,7 @@ APP_ID="id.wachat.Wachat"
 ARCH="amd64"
 VERSION="$(sed -n 's/^APP_VERSION = "\(.*\)"$/\1/p' wachat/config.py)"
 if [ -z "$VERSION" ]; then
-    echo "Gagal membaca APP_VERSION dari wachat/config.py" >&2
+    echo "Failed to read APP_VERSION from wachat/config.py" >&2
     exit 1
 fi
 
@@ -32,21 +32,21 @@ rm -rf "$BUILD/deb" "$BUILD/Wachat.AppDir" "$BUILD/appdir.squashfs"
 mkdir -p "$BUILD" "$DIST"
 
 # --------------------------------------------------------------- dependensi
-echo "==> Mengumpulkan dependensi Python ke build/vendor"
+echo "==> Collecting Python dependencies into build/vendor"
 if [ -d "$VENDOR" ] && [ -n "$(ls -A "$VENDOR" 2>/dev/null)" ]; then
-    echo "    (memakai build/vendor yang sudah ada; hapus folder itu untuk menyegarkan)"
+    echo "    (reusing existing build/vendor; delete that folder to refresh)"
 else
     python3 -m pip install --quiet --disable-pip-version-check \
         --target "$VENDOR" --upgrade \
         "neonize==0.12.4" "qrcode[pil]"
 fi
-# Buang bagian yang tidak diperlukan saat runtime agar paket tidak membengkak.
+# Remove parts not needed at runtime so the package stays small.
 find "$VENDOR" -type d -name "__pycache__" -prune -exec rm -rf {} +
 find "$VENDOR" -type d -name "tests" -prune -exec rm -rf {} +
 rm -rf "$VENDOR"/bin "$VENDOR"/pytest "$VENDOR"/pytest-* "$VENDOR"/_pytest 2>/dev/null || true
 
 copy_payload() {
-    # $1 = direktori tujuan; menghasilkan <tujuan>/{wachat,vendor,launch.py}
+    # $1 = destination directory; produces <dest>/{wachat,vendor,launch.py}
     local dest="$1"
     mkdir -p "$dest"
     cp -a wachat "$dest/wachat"
@@ -58,7 +58,7 @@ copy_payload() {
 # ------------------------------------------------------------------- .deb
 build_deb() {
     local stage="$BUILD/deb"
-    echo "==> Menyiapkan .deb"
+    echo "==> Preparing .deb"
 
     mkdir -p "$stage/DEBIAN" \
         "$stage/usr/bin" "$stage/usr/lib/wachat" \
@@ -91,15 +91,15 @@ Maintainer: Wachat contributors <wachat@users.noreply.github.com>
 Installed-Size: $installed_size
 Depends: python3 (>= 3.12), python3 (<< 3.13), python3-gi, gir1.2-gtk-4.0 (>= 4.12), gir1.2-adw-1 (>= 1.4), gir1.2-gdkpixbuf-2.0, gir1.2-glib-2.0, libmagic1, libglib2.0-0
 Homepage: $HOMEPAGE
-Description: Klien WhatsApp multi-akun dengan satu daftar percakapan
- Wachat menggabungkan beberapa nomor WhatsApp dalam satu daftar obrolan
- dengan penanda warna per akun. Balasan otomatis dikirim lewat akun
- pemilik percakapan sehingga tidak ada risiko salah nomor.
+Description: Multi-account WhatsApp client with a single conversation list
+ Wachat combines several WhatsApp numbers into a single conversation list
+ with a color ring marking each account. Auto-replies are sent through the
+ account that owns the conversation, so there is no risk of a wrong number.
  .
- Fitur: status kontak aktif real-time, pesan cepat, balasan otomatis,
- lima tema antarmuka, dan semua data disimpan lokal di perangkat.
+ Features: real-time contact presence, quick replies, auto-replies, five
+ interface themes, and all data stored locally on the device.
  .
- Ini adalah klien tidak resmi dan tidak berafiliasi dengan WhatsApp.
+ This is an unofficial client and is not affiliated with WhatsApp.
 EOF
 
     cp packaging/deb-postinst.sh "$stage/DEBIAN/postinst"
@@ -117,7 +117,7 @@ build_appimage() {
     local appdir="$BUILD/Wachat.AppDir"
     local runtime="$BUILD/runtime-x86_64"
     local out="$DIST/Wachat-${VERSION}-x86_64.AppImage"
-    echo "==> Menyiapkan AppImage"
+    echo "==> Preparing AppImage"
 
     mkdir -p "$appdir/usr/lib/wachat" \
         "$appdir/usr/share/applications" \
@@ -136,10 +136,10 @@ build_appimage() {
     ln -sf "$APP_ID.svg" "$appdir/.DirIcon"
 
     if [ ! -s "$runtime" ]; then
-        echo "==> Mengunduh AppImage runtime"
+        echo "==> Downloading AppImage runtime"
         curl -fsSL --retry 3 --max-time 120 -o "$runtime" \
             "https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-x86_64" \
-            || { echo "Gagal mengunduh runtime AppImage" >&2; return 1; }
+            || { echo "Failed to download AppImage runtime" >&2; return 1; }
     fi
 
     mksquashfs "$appdir" "$BUILD/appdir.squashfs" \
@@ -154,16 +154,16 @@ case "$TARGET" in
     appimage) build_appimage ;;
     all)
         build_deb
-        build_appimage || echo "Lewati AppImage (lihat pesan di atas)." >&2
+        build_appimage || echo "Skipping AppImage (see message above)." >&2
         ;;
     *)
-        echo "Pemakaian: $0 [all|deb|appimage]" >&2
+        echo "Usage: $0 [all|deb|appimage]" >&2
         exit 2
         ;;
 esac
 
 echo
-echo "==> Selesai. Hasil di dist/:"
+echo "==> Done. Output in dist/:"
 rm -f "$DIST/SHA256SUMS"
 ( cd "$DIST" && sha256sum ./*.deb ./*.AppImage > SHA256SUMS 2>/dev/null ) || true
 ls -lh "$DIST"
