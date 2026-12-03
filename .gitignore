@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+*.db
+*.db-wal
+*.db-shm
+
+# Hasil build (unggah sebagai aset Release, bukan ke dalam repo)
+build/
+dist/

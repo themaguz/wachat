@@ -1,0 +1,41 @@
+#!/bin/sh
+# Dijalankan otomatis oleh AppImage.
+set -eu
+
+HERE="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+
+export PYTHONPATH="$HERE/usr/lib/wachat:$HERE/usr/lib/wachat/vendor${PYTHONPATH:+:$PYTHONPATH}"
+# Renderer GL lama lebih stabil pada driver NVIDIA lama (lihat run.sh).
+export GSK_RENDERER="${GSK_RENDERER:-gl}"
+
+PAYLOAD="$HERE/usr/lib/wachat/launch.py"
+
+for candidate in python3.12 python3; do
+    command -v "$candidate" >/dev/null 2>&1 || continue
+    "$candidate" - <<'PY' >/dev/null 2>&1 || continue
+import sys
+
+if not ((3, 12) <= sys.version_info[:2] < (3, 13)):
+    raise SystemExit(1)
+
+import gi
+
+gi.require_version("Gtk", "4.0")
+gi.require_version("Adw", "1")
+from gi.repository import Adw, Gtk  # noqa: F401,E402
+PY
+    exec "$candidate" "$PAYLOAD" "$@"
+done
+
+cat >&2 <<'EOF'
+Wachat membutuhkan Python 3.12 dan GTK 4 + libadwaita pada sistem.
+
+Di Ubuntu/Mint/Debian:
+    sudo apt install python3.12 python3-gi gir1.2-gtk-4.0 gir1.2-adw-1
+
+Di Fedora:
+    sudo dnf install python3.12 python3-gobject gtk4 libadwaita
+
+Paket .deb resmi sudah membawa semua dependensi ini.
+EOF
+exit 1

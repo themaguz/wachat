@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Wachat
+GenericName=WhatsApp Client
+Comment=Klien WhatsApp multi-akun dengan satu daftar percakapan
+Exec=wachat
+Icon=id.wachat.Wachat
+Terminal=false
+Categories=Network;InstantMessaging;Chat;
+Keywords=whatsapp;chat;messaging;multi-account;
+StartupNotify=true
+StartupWMClass=id.wachat.Wachat
+X-GNOME-UsesNotifications=true

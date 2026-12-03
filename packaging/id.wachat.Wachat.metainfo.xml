@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>id.wachat.Wachat</id>
+
+  <name>Wachat</name>
+  <summary>Klien WhatsApp multi-akun dengan satu daftar percakapan</summary>
+
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+
+  <description>
+    <p>
+      Wachat menggabungkan beberapa nomor WhatsApp ke dalam satu daftar
+      percakapan, sehingga Anda tidak perlu berpindah aplikasi atau akun.
+    </p>
+    <p>Fitur utama:</p>
+    <ul>
+      <li>Satu daftar obrolan untuk semua akun, dengan penanda warna per akun.</li>
+      <li>Balasan selalu terkirim lewat akun pemilik percakapan.</li>
+      <li>Status real-time: jumlah akun terhubung dan kontak yang sedang aktif.</li>
+      <li>Pesan cepat dan balasan otomatis per obrolan.</li>
+      <li>Riwayat chat, kontak, dan foto profil disimpan lokal di perangkat.</li>
+      <li>Lima tema antarmuka, termasuk tampilan menyerupai WhatsApp.</li>
+    </ul>
+    <p>
+      Wachat adalah klien tidak resmi. Penggunaan klien pihak ketiga dapat
+      melanggar Ketentuan Layanan WhatsApp dan berisiko membatasi nomor Anda.
+      Gunakan dengan kesadaran dan risiko sendiri.
+    </p>
+  </description>
+
+  <launchable type="desktop-id">id.wachat.Wachat.desktop</launchable>
+
+  <url type="homepage">https://github.com/themaguz/wachat</url>
+  <url type="bugtracker">https://github.com/themaguz/wachat/issues</url>
+
+  <developer id="id.wachat">
+    <name>Wachat contributors</name>
+  </developer>
+
+  <content_rating type="oars-1.1"/>
+
+  <categories>
+    <category>Network</category>
+    <category>InstantMessaging</category>
+    <category>Chat</category>
+  </categories>
+
+  <keywords>
+    <keyword>WhatsApp</keyword>
+    <keyword>chat</keyword>
+    <keyword>messaging</keyword>
+    <keyword>multi-account</keyword>
+  </keywords>
+
+  <releases>
+    <release version="0.6.0" date="2025-12-03">
+      <description>
+        <p>Rilis publik pertama: satu daftar obrolan untuk banyak akun,
+        status kontak aktif real-time, pesan cepat, balasan otomatis, dan
+        lima tema antarmuka.</p>
+      </description>
+    </release>
+  </releases>
+
+  <provides>
+    <binary>wachat</binary>
+  </provides>
+
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+</component>
