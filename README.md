@@ -8,26 +8,36 @@ conversation, so there is no risk of answering from the wrong number.
 No demo chats. The list only contains real messages from the WhatsApp accounts
 you link.
 
+## Download
+
+Get the latest installers from the [Releases page](https://github.com/themaguz/wachat/releases).
+Direct links for the current version (v0.6.0):
+
+| Package | Download | Notes |
+| --- | --- | --- |
+| Debian / Ubuntu / Mint | **[wachat_0.6.0_amd64.deb](https://github.com/themaguz/wachat/releases/download/v0.6.0/wachat_0.6.0_amd64.deb)** | Python dependencies bundled. |
+| Portable (AppImage) | **[Wachat-0.6.0-x86_64.AppImage](https://github.com/themaguz/wachat/releases/download/v0.6.0/Wachat-0.6.0-x86_64.AppImage)** | Requires Python 3.12 + GTK 4 + libadwaita on the host. |
+| Checksums | **[SHA256SUMS](https://github.com/themaguz/wachat/releases/download/v0.6.0/SHA256SUMS)** | Verify your download. |
+
+> If the links return 404, the v0.6.0 release has not been published yet —
+> check the [Releases page](https://github.com/themaguz/wachat/releases).
+
 ## Installation
 
-**Debian / Ubuntu / Linux Mint** — the `.deb` bundles every Python dependency
-(neonize and friends):
+**Debian / Ubuntu / Linux Mint** — after downloading the `.deb`:
 
 ```bash
 sudo apt install ./wachat_0.6.0_amd64.deb
 ```
 
-**AppImage** — portable, nothing to install. Requires Python 3.12 plus GTK 4
-and libadwaita on the host:
+**AppImage** — portable, nothing to install:
 
 ```bash
 chmod +x Wachat-0.6.0-x86_64.AppImage
 ./Wachat-0.6.0-x86_64.AppImage
 ```
 
-Both packages are published on the
-[Releases page](https://github.com/themaguz/wachat/releases). To build them
-yourself:
+To build the packages yourself:
 
 ```bash
 ./packaging/build.sh          # output in dist/
